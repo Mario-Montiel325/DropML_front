@@ -25,5 +25,14 @@ export default function GraficaBarras({ escenarios = DATOS_PRUEBA }) {
     ],
   };
 
-  return <Bar data={data} />;
+  return <Bar data={data} options={options} />;
+  const options = {
+  responsive: true,
+  scales: {
+    x: { title: { display: true, text: "Escenario" } },
+    y: { title: { display: true, text: "Caudal" }, beginAtZero: true },
+  },
+};
+
 }
+
