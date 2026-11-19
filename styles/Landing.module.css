@@ -373,3 +373,132 @@
         width: auto;
     }
 }
+
+.planes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 560px));
+    justify-content: center;
+    gap: 24px;
+    width: 100%;
+}
+
+.panel .plan {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 40px;
+    border-radius: var(--radio-tarjeta-grande);
+}
+
+.panel .planDestacado {
+    border: 2px solid var(--color-primario);
+}
+
+.planTitulo {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+}
+
+.planDescripcion {
+    color: var(--color-texto-suave);
+}
+
+.puntos {
+    display: grid;
+    flex: 1;
+    align-content: start;
+    gap: 14px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.punto {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.iconoSi {
+    flex-shrink: 0;
+    color: var(--color-riesgo-bajo);
+}
+
+.iconoNo {
+    flex-shrink: 0;
+    color: var(--color-riesgo-alto);
+}
+
+.plan .boton {
+    align-self: flex-start;
+}
+
+.aviso {
+    padding: 16px 24px;
+    border-radius: var(--radio-tarjeta);
+    background: var(--color-blanco);
+    font-size: 15px;
+    text-align: center;
+}
+
+.aviso strong {
+    margin-right: 8px;
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+@media (max-width: 1024px) {
+    .planes {
+        grid-template-columns: 1fr;
+    }
+
+    .panel .plan {
+        padding: 28px;
+    }
+}
+
+.pie {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-top: 44px;
+    padding: 48px 64px;
+    background: var(--color-primario-oscuro);
+    color: var(--color-texto-menu);
+    font-size: 14px;
+}
+
+.pieBloque {
+    display: grid;
+    gap: 8px;
+}
+
+.pieLogo {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--color-blanco);
+}
+
+.pieCreditos {
+    text-align: right;
+}
+
+.pie a {
+    font-weight: 400;
+    color: var(--color-texto-menu);
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .pie {
+        flex-direction: column;
+        padding: 40px 20px;
+    }
+
+    .pieCreditos {
+        text-align: left;
+    }
+}
