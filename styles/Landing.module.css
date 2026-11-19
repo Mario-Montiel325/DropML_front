@@ -139,6 +139,7 @@
 }
 
 .mapaPrevia {
+    isolation: isolate;
     height: 312px;
     overflow: hidden;
     border-radius: 16px;
