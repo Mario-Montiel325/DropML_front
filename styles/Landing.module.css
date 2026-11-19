@@ -189,3 +189,91 @@
         left: 16px;
     }
 }
+
+.seccion {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 36px 64px;
+    scroll-margin-top: 88px;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 48px;
+}
+
+.encabezadoSeccion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    max-width: 760px;
+    text-align: center;
+}
+
+.tituloSeccion {
+    font-size: 40px;
+}
+
+.descripcionSeccion {
+    font-size: 18px;
+    line-height: 28px;
+    color: var(--color-texto-suave);
+}
+
+.pasos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.pasos .paso {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+}
+
+.numero {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-primario);
+    color: var(--color-blanco);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.paso p {
+    font-size: 15px;
+    line-height: 22px;
+    color: var(--color-texto-suave);
+}
+
+@media (max-width: 1024px) {
+    .seccion {
+        padding: 24px 20px;
+    }
+
+    .tituloSeccion {
+        font-size: 32px;
+    }
+
+    .pasos {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .pasos {
+        grid-template-columns: 1fr;
+    }
+}
