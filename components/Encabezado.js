@@ -9,7 +9,8 @@ export default function Encabezado() {
             </Link>
 
             <nav className={estilos.navegacion}>
-                <a href="#como-funciona">Cómo funciona</a>
+                <Link href="/simular">Simular</Link>
+                <Link href="/#como-funciona">Cómo funciona</Link>
                 <Link href="/ayuda">Ayuda</Link>
             </nav>
 
