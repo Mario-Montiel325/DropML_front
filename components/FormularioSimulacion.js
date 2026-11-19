@@ -38,7 +38,8 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
       const respuesta = await api('/api/simulaciones', { method: 'POST', body: cuerpo });
       const datos = respuesta.datos ?? respuesta; // según cómo responda ok() del back
 
-      console.log('Resultado:', datos); // en el commit 10 se guarda y se navega
+            guardarResultado(datos, cuerpo);
+      router.push('/resultados'); // en el commit 10 se guarda y se navega
     } catch (e) {
       setErrorGeneral('No se pudo calcular. Revisa tus datos e intenta de nuevo.');
     } finally {
