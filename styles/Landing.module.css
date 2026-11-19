@@ -70,3 +70,122 @@
         display: none;
     }
 }
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 64px;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -140px;
+    z-index: -1;
+    width: 980px;
+    height: 760px;
+    background: radial-gradient(closest-side, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0.35) 55%, rgba(255, 255, 255, 0));
+    pointer-events: none;
+}
+
+.heroTexto {
+    flex: 0 1 620px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.etiquetaSuperior {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-primario);
+}
+
+.heroTitulo {
+    font-size: 56px;
+    line-height: 64px;
+}
+
+.heroSubtitulo {
+    font-size: 20px;
+    line-height: 30px;
+}
+
+.heroBotones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.heroNota {
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
+.vistaPrevia {
+    position: relative;
+    flex: 1 1 632px;
+    padding: 16px;
+    border-radius: 24px;
+    background: var(--color-blanco);
+    box-shadow: 0 8px 24px rgba(13, 51, 64, 0.16);
+}
+
+.mapaPrevia {
+    height: 312px;
+    overflow: hidden;
+    border-radius: 16px;
+    background: #f2efe9;
+}
+
+.resultadoEjemplo {
+    position: absolute;
+    bottom: -28px;
+    left: -32px;
+    display: grid;
+    gap: 8px;
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: var(--color-blanco);
+    box-shadow: 0 6px 18px rgba(13, 51, 64, 0.18);
+}
+
+.resultadoEncabezado {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.resultadoValor {
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 56px 20px;
+    }
+
+    .hero::before {
+        left: -200px;
+    }
+
+    .heroTitulo {
+        font-size: 40px;
+        line-height: 48px;
+    }
+
+    .resultadoEjemplo {
+        left: 16px;
+    }
+}

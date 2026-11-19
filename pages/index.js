@@ -1,5 +1,6 @@
 import Head from 'next/head';
 import Encabezado from '@/components/Encabezado';
+import Hero from '@/components/Hero';
 
 export default function Inicio() {
   return (
@@ -12,7 +13,9 @@ export default function Inicio() {
         />
       </Head>
       <Encabezado />
-      <main />
+      <main>
+        <Hero />
+      </main>
     </>
   );
 }
