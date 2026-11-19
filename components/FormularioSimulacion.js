@@ -4,6 +4,11 @@ import SeccionZona from './SeccionZona';
 import SeccionLluvia from './SeccionLluvia';
 import SeccionPoblacion from './SeccionPoblacion';
 import { validar } from '../lib/validaciones';
+import { useRouter } from 'next/router';
+import { guardarResultado } from '../lib/resultadoStorage';
+import { api } from '../lib/api';
+
+  const router = useRouter();
 
 const VACIO = {
   diametroM: '', materialId: '', pendientePct: '', estadoTuberia: '',
@@ -15,6 +20,31 @@ const VACIO = {
 export default function FormularioSimulacion({ datosColonia, materiales = [], superficies = [], onAyuda }) {
   const [valores, setValores] = useState(VACIO);
   const [tocados, setTocados] = useState({});
+    const [calculando, setCalculando] = useState(false);
+  const [errorGeneral, setErrorGeneral] = useState('');
+
+    async function simular() {
+    if (hayErrores || calculando) return;
+    setCalculando(true);
+    setErrorGeneral('');
+    try {
+      // Los campos numéricos se mandan como número; el estado como texto
+      const cuerpo = {};
+      for (const [campo, valor] of Object.entries(valores)) {
+        cuerpo[campo] = campo === 'estadoTuberia' ? valor : Number(valor);
+      }
+
+      // api() manda el token si hay sesión (si no, va como invitado)
+      const respuesta = await api('/api/simulaciones', { method: 'POST', body: cuerpo });
+      const datos = respuesta.datos ?? respuesta; // según cómo responda ok() del back
+
+      console.log('Resultado:', datos); // en el commit 10 se guarda y se navega
+    } catch (e) {
+      setErrorGeneral('No se pudo calcular. Revisa tus datos e intenta de nuevo.');
+    } finally {
+      setCalculando(false);
+    }
+  }
 
   useEffect(() => {
     if (!datosColonia) return;
@@ -48,6 +78,10 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
       <SeccionZona valores={valores} onCambio={cambiar} errores={erroresVisibles} superficies={superficies} onAyuda={onAyuda} />
       <SeccionLluvia valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
       <SeccionPoblacion valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
+            <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
+        {calculando ? 'Calculando…' : 'Simular'}
+      </button>
+      {errorGeneral && <p className="error">{errorGeneral}</p>}
     </form>
   );
 }
