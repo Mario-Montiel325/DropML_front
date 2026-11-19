@@ -271,3 +271,7 @@ textarea {
 .riesgo-alto {
   background: var(--color-riesgo-alto);
 }
+
+.pin-seleccionado {
+  filter: hue-rotate(150deg) saturate(1.6);
+}
