@@ -3,6 +3,7 @@ import SeccionTuberia from './SeccionTuberia';
 import SeccionZona from './SeccionZona';
 import SeccionLluvia from './SeccionLluvia';
 import SeccionPoblacion from './SeccionPoblacion';
+import { validar } from '../lib/validaciones';
 
 const VACIO = {
   diametroM: '', materialId: '', pendientePct: '', estadoTuberia: '',
@@ -11,12 +12,10 @@ const VACIO = {
   viviendasNuevas: '', densidadHabHa: '',
 };
 
-// datosColonia: lo que manda onDatos(datos) del SelectorColonia
-// materiales y superficies: listas de GET /api/catalogos
 export default function FormularioSimulacion({ datosColonia, materiales = [], superficies = [], onAyuda }) {
   const [valores, setValores] = useState(VACIO);
+  const [tocados, setTocados] = useState({});
 
-  // Al elegir una colonia se llenan los campos; el usuario los puede seguir editando
   useEffect(() => {
     if (!datosColonia) return;
     setValores((actual) => {
@@ -27,18 +26,28 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
       }
       return nuevo;
     });
+    setTocados({});
   }, [datosColonia]);
+
+  // Todos los errores, y solo los de los campos que el usuario ya tocó
+  const errores = validar(valores);
+  const erroresVisibles = {};
+  for (const campo of Object.keys(errores)) {
+    if (tocados[campo]) erroresVisibles[campo] = errores[campo];
+  }
+  const hayErrores = Object.keys(errores).length > 0; // lo usa el botón Simular (commit 9)
 
   function cambiar(nombre, valor) {
     setValores((actual) => ({ ...actual, [nombre]: valor }));
+    setTocados((actual) => ({ ...actual, [nombre]: true }));
   }
 
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <SeccionTuberia valores={valores} onCambio={cambiar} materiales={materiales} onAyuda={onAyuda} />
-      <SeccionZona valores={valores} onCambio={cambiar} superficies={superficies} onAyuda={onAyuda} />
-      <SeccionLluvia valores={valores} onCambio={cambiar} onAyuda={onAyuda} />
-      <SeccionPoblacion valores={valores} onCambio={cambiar} onAyuda={onAyuda} />
+      <SeccionTuberia valores={valores} onCambio={cambiar} errores={erroresVisibles} materiales={materiales} onAyuda={onAyuda} />
+      <SeccionZona valores={valores} onCambio={cambiar} errores={erroresVisibles} superficies={superficies} onAyuda={onAyuda} />
+      <SeccionLluvia valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
+      <SeccionPoblacion valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
     </form>
   );
 }
