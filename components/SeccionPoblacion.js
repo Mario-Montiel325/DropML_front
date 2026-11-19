@@ -4,8 +4,8 @@ export default function SeccionPoblacion({ valores, onCambio, errores = {}, onAy
   return (
     <fieldset className="seccion">
       <legend>Población</legend>
-      <CampoDato etiqueta="Viviendas nuevas por año" nombre="viviendasPorAnio" unidad="viviendas/año" ejemplo="100"
-        valor={valores.viviendasPorAnio} onCambio={onCambio} error={errores.viviendasPorAnio} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Viviendas nuevas por año" nombre="viviendasNuevas" unidad="viviendas/año" ejemplo="100"
+        valor={valores.viviendasNuevas} onCambio={onCambio} error={errores.viviendasNuevas} onAyuda={onAyuda} />
       <CampoDato etiqueta="Densidad de población" nombre="densidad" unidad="hab/ha" ejemplo="250"
         valor={valores.densidad} onCambio={onCambio} error={errores.densidad} onAyuda={onAyuda} />
     </fieldset>
