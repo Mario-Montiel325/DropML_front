@@ -78,9 +78,9 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
       <SeccionZona valores={valores} onCambio={cambiar} errores={erroresVisibles} superficies={superficies} onAyuda={onAyuda} />
       <SeccionLluvia valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
       <SeccionPoblacion valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
-            <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
-        {calculando ? 'Calculando…' : 'Simular'}
-      </button>
+    <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
+    {calculando ? 'Calculando…' : 'Simular'}
+          </button>
       {errorGeneral && <p className="error">{errorGeneral}</p>}
     </form>
   );
