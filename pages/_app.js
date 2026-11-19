@@ -1,5 +1,6 @@
 import { Inter } from 'next/font/google';
 import Layout from '@/components/Layout';
+import { SesionProvider } from '@/context/SesionContext';
 import 'leaflet/dist/leaflet.css';
 import '@/styles/globals.css';
 
@@ -13,9 +14,11 @@ export default function App({ Component, pageProps }) {
           font-family: ${inter.style.fontFamily};
         }
       `}</style>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <SesionProvider>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </SesionProvider>
     </>
   );
 }
