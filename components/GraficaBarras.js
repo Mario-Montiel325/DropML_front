@@ -10,6 +10,8 @@ import {
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
+const COLORES = { bajo: "#2e7d32", moderado: "#f9a825", alto: "#c62828" };
+
 const DATOS_PRUEBA = [
   { etiqueta: "Actual", llegada: 40, capacidad: 100, riesgo: "bajo" },
   { etiqueta: "5 años", llegada: 85, capacidad: 100, riesgo: "moderado" },
@@ -25,7 +27,27 @@ export default function GraficaBarras({ escenarios = DATOS_PRUEBA }) {
     ],
   };
 
-  return <Bar data={data} options={options} />;
+  return (
+  <div>
+    <Bar data={data} options={options} />
+    <div style={{ display: "flex", gap: 16, justifyContent: "center", marginTop: 8 }}>
+      {Object.entries(COLORES).map(([nivel, color]) => (
+        <span key={nivel}>
+          <span
+            style={{
+              display: "inline-block",
+              width: 12,
+              height: 12,
+              background: color,
+              marginRight: 6,
+            }}
+          />
+          Riesgo {nivel}
+        </span>
+      ))}
+    </div>
+  </div>
+);
   const options = {
   responsive: true,
   scales: {
