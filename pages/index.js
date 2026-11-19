@@ -5,6 +5,7 @@ import ComoFunciona from '@/components/ComoFunciona';
 import Factores from '@/components/Factores';
 import NivelesRiesgo from '@/components/NivelesRiesgo';
 import CuentaOpcional from '@/components/CuentaOpcional';
+import PiePagina from '@/components/PiePagina';
 
 export default function Inicio() {
   return (
@@ -24,7 +25,7 @@ export default function Inicio() {
         <NivelesRiesgo />
         <CuentaOpcional />
       </main>
+      <PiePagina />
     </>
   );
 }
-
