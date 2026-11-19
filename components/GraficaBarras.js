@@ -47,7 +47,7 @@ export default function GraficaBarras({ escenarios = DATOS_PRUEBA }) {
       ))}
     </div>
   </div>
-);
+); //olvide este commit
   const options = {
   responsive: true,
   scales: {
