@@ -3,6 +3,7 @@ import Encabezado from '@/components/Encabezado';
 import Hero from '@/components/Hero';
 import ComoFunciona from '@/components/ComoFunciona';
 import Factores from '@/components/Factores';
+import NivelesRiesgo from '@/components/NivelesRiesgo';
 
 export default function Inicio() {
   return (
@@ -15,10 +16,11 @@ export default function Inicio() {
         />
       </Head>
       <Encabezado />
-            <main>
+      <main>
         <Hero />
         <ComoFunciona />
         <Factores />
+        <NivelesRiesgo />
       </main>
     </>
   );
