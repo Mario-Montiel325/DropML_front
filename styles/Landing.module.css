@@ -56,6 +56,18 @@
     border-color: var(--color-blanco);
 }
 
+@media (max-width: 1100px) {
+    .navegacion {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .navegacion {
+        display: none;
+    }
+}
+
 @media (max-width: 768px) {
     .encabezado {
         height: 72px;
@@ -64,10 +76,6 @@
 
     .logo {
         font-size: 22px;
-    }
-
-    .navegacion {
-        display: none;
     }
 }
 
