@@ -35,3 +35,6 @@
 .tabla thead th { background: #f4f7fb; }
 .etiquetaRiesgo { display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; font-size: .85rem; }
 .nota { margin-top: 1.25rem; font-size: .85rem; color: #5b6573; }
+.barraReporte { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 1rem; }
+.avisoChico { font-size: .88rem; color: #5b6573; }
+.errorTexto { font-size: .9rem; color: #c62828; }
