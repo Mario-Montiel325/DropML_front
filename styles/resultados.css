@@ -9,3 +9,11 @@
 .formula { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; }
 .valores { margin: .2rem 0 0; font-family: ui-monospace, Consolas, monospace; color: #5b6573; }
 .resultadoPaso { margin: .2rem 0 0; }
+.pagina { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.encabezado { margin-bottom: 1.5rem; }
+.encabezado h1 { margin: 0; }
+.encabezado p { margin: .25rem 0 0; color: #5b6573; }
+.cargando { text-align: center; padding: 3rem 1rem; color: #5b6573; }
+.acciones { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.boton { display: inline-block; background: #1565c0; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; text-decoration: none; cursor: pointer; }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
