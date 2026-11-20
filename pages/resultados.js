@@ -7,10 +7,13 @@ import DetalleCalculo from '../components/detallecalculo';
 import { leerResultado } from '../lib/resultadoactual';
 import estilos from '../styles/Resultados.module.css';
 import Reporte from '../components/reporte';
+import avisodeinvitado from './avisodeinvitado';
+import { useHaySesion } from '../lib/usehaysesion';
 
 export default function Resultados() {
   const router = useRouter();
   const [resultado, setResultado] = useState(null);
+  const haySesion = useHaySesion();
 
   // sessionStorage solo existe en el navegador, por eso se lee en useEffect.
   useEffect(() => {
@@ -29,6 +32,7 @@ export default function Resultados() {
   return (
     <div className={estilos.pagina}>
       <header className={estilos.encabezado}>
+        {!haySesion == false && <avisodeinvitado />}
         <h1>Resultados de la simulación</h1>
         {ubicacion && <p>{ubicacion.colonia}, {ubicacion.alcaldia}</p>}
       </header>

@@ -38,3 +38,6 @@
 .barraReporte { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 1rem; }
 .avisoChico { font-size: .88rem; color: #5b6573; }
 .errorTexto { font-size: .9rem; color: #c62828; }
+.avisoInvitado { background: #e8f1fb; border: 1px solid #b6d0f0; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; text-align: center; }
+.avisoInvitado p { margin: 0 0 .75rem; font-weight: 600; }
+.botonSecundario { display: inline-block; background: #fff; color: #1565c0; border: 1px solid #1565c0; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; text-decoration: none; cursor: pointer; }
