@@ -17,3 +17,21 @@
 .acciones { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
 .boton { display: inline-block; background: #1565c0; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; text-decoration: none; cursor: pointer; }
 .boton:disabled { opacity: .5; cursor: not-allowed; }
+.reporte { background: #fff; border: 1px solid #dde3ea; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; color: #1f2933; }
+.reporte section { margin-top: 1.25rem; }
+.reporte h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.reporteEncabezado { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid #1565c0; padding-bottom: .75rem; }
+.reporteEncabezado h2 { margin: 0; }
+.marca { margin: 0; font-weight: 700; color: #1565c0; letter-spacing: .05em; }
+.meta { display: grid; grid-template-columns: repeat(3, auto); gap: .25rem 1.25rem; margin: 0; }
+.meta dt { font-size: .8rem; color: #5b6573; }
+.meta dd { margin: 0; font-weight: 600; }
+.veredicto { border-left: 6px solid; border-radius: 8px; padding: .75rem 1rem; }
+.veredicto p { margin: .15rem 0; }
+.veredictoNivel { font-size: 1.6rem; font-weight: 700; }
+.tablaScroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td { border-bottom: 1px solid #e5e9ef; padding: .45rem .6rem; text-align: left; }
+.tabla thead th { background: #f4f7fb; }
+.etiquetaRiesgo { display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; font-size: .85rem; }
+.nota { margin-top: 1.25rem; font-size: .85rem; color: #5b6573; }

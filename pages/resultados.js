@@ -6,6 +6,7 @@ import TablaProyeccion from '../components/TablaProyeccion';
 import DetalleCalculo from '../components/detallecalculo';
 import { leerResultado } from '../lib/resultadoactual';
 import estilos from '../styles/Resultados.module.css';
+import Reporte from '../components/reporte';
 
 export default function Resultados() {
   const router = useRouter();
@@ -43,7 +44,7 @@ export default function Resultados() {
       </section>
 
       <DetalleCalculo detalle={resultado.detalle} />
-
+         <Reporte datos={resultado.datos} resultados={resultado.resultados} ubicacion={resultado.ubicacion} />
       <div className={estilos.acciones}>
         <Link href="/simular" className={estilos.boton}>Hacer otra simulación</Link>
       </div>
