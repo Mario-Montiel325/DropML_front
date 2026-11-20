@@ -27,3 +27,19 @@
     margin: 4px 0 0;
     font-size: 17px;
 }
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botones .boton {
+    flex: 1;
+}
+
+.aviso {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-riesgo-bajo);
+}

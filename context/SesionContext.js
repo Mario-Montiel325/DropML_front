@@ -34,6 +34,10 @@ export function SesionProvider({ children }) {
         guardarSesion(token, usuario);
     }
 
+    function actualizarUsuario(cambios) {
+        guardarSesion(sessionStorage.getItem(CLAVE_TOKEN), { ...usuario, ...cambios });
+    }
+
     function cerrarSesion() {
         borrarSesion();
         Router.push('/');
@@ -44,6 +48,7 @@ export function SesionProvider({ children }) {
         cargando: guardado === undefined,
         esAdmin: usuario?.rol === 'admin',
         iniciarSesion,
+        actualizarUsuario,
         cerrarSesion,
     };
 
