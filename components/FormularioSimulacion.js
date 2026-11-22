@@ -1,52 +1,32 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import SeccionTuberia from './SeccionTuberia';
 import SeccionZona from './SeccionZona';
 import SeccionLluvia from './SeccionLluvia';
 import SeccionPoblacion from './SeccionPoblacion';
 import { validar } from '../lib/validaciones';
-import { useRouter } from 'next/router';
-import { guardarResultado } from '../lib/resultadoStorage';
 import { api } from '../lib/api';
-
-  const router = useRouter();
+import { guardarResultado } from '../lib/resultadoactual';
 
 const VACIO = {
+  coloniaId: '',
   diametroM: '', materialId: '', pendientePct: '', estadoTuberia: '',
   areaHa: '', superficieId: '',
   periodoRetorno: '', intensidadMmh: '',
   viviendasNuevas: '', densidadHabHa: '',
 };
 
-export default function FormularioSimulacion({ datosColonia, materiales = [], superficies = [], onAyuda }) {
+// datosColonia: lo que manda onDatos(datos) del SelectorColonia de Mario
+// ubicacion: { colonia, alcaldia } para mostrarla en resultados (la manda la página)
+// materiales y superficies: listas de GET /api/catalogos
+export default function FormularioSimulacion({ datosColonia, ubicacion, materiales = [], superficies = [], onAyuda }) {
+  const router = useRouter();
   const [valores, setValores] = useState(VACIO);
   const [tocados, setTocados] = useState({});
-    const [calculando, setCalculando] = useState(false);
+  const [calculando, setCalculando] = useState(false);
   const [errorGeneral, setErrorGeneral] = useState('');
 
-    async function simular() {
-    if (hayErrores || calculando) return;
-    setCalculando(true);
-    setErrorGeneral('');
-    try {
-      // Los campos numéricos se mandan como número; el estado como texto
-      const cuerpo = {};
-      for (const [campo, valor] of Object.entries(valores)) {
-        cuerpo[campo] = campo === 'estadoTuberia' ? valor : Number(valor);
-      }
-
-      // api() manda el token si hay sesión (si no, va como invitado)
-      const respuesta = await api('/api/simulaciones', { method: 'POST', body: cuerpo });
-      const datos = respuesta.datos ?? respuesta; // según cómo responda ok() del back
-
-            guardarResultado(datos, cuerpo);
-      router.push('/resultados'); // en el commit 10 se guarda y se navega
-    } catch (e) {
-      setErrorGeneral('No se pudo calcular. Revisa tus datos e intenta de nuevo.');
-    } finally {
-      setCalculando(false);
-    }
-  }
-
+  // Al elegir una colonia se llenan los campos; el usuario los puede seguir editando
   useEffect(() => {
     if (!datosColonia) return;
     setValores((actual) => {
@@ -55,6 +35,9 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
         const dato = datosColonia[campo];
         if (dato !== undefined && dato !== null) nuevo[campo] = String(dato);
       }
+      // El id de la colonia puede venir como coloniaId o como id (confirmar con Mario)
+      const idColonia = datosColonia.coloniaId ?? datosColonia.id;
+      if (idColonia !== undefined && idColonia !== null) nuevo.coloniaId = String(idColonia);
       return nuevo;
     });
     setTocados({});
@@ -66,22 +49,49 @@ export default function FormularioSimulacion({ datosColonia, materiales = [], su
   for (const campo of Object.keys(errores)) {
     if (tocados[campo]) erroresVisibles[campo] = errores[campo];
   }
-  const hayErrores = Object.keys(errores).length > 0; // lo usa el botón Simular (commit 9)
+  const hayErrores = Object.keys(errores).length > 0;
 
   function cambiar(nombre, valor) {
     setValores((actual) => ({ ...actual, [nombre]: valor }));
     setTocados((actual) => ({ ...actual, [nombre]: true }));
   }
 
+  async function simular() {
+    if (hayErrores || calculando) return;
+    setCalculando(true);
+    setErrorGeneral('');
+    try {
+      // Los campos numéricos se mandan como número; el estado como texto
+      const cuerpo = {};
+      for (const [campo, valor] of Object.entries(valores)) {
+        cuerpo[campo] = campo === 'estadoTuberia' ? valor : Number(valor);
+      }
+
+      // api() manda el token si hay sesión; sin sesión va como invitado
+      const respuesta = await api('/api/simulaciones', { metodo: 'POST', datos: cuerpo });
+
+      // Lo que lee pages/resultados.js: resultados, detalle, datos y ubicacion
+      guardarResultado({ ...respuesta, datos: cuerpo, ubicacion });
+      router.push('/resultados');
+    } catch (e) {
+      setErrorGeneral(e.message || 'No se pudo calcular. Intenta de nuevo.');
+    } finally {
+      setCalculando(false);
+    }
+  }
+
   return (
     <form onSubmit={(e) => e.preventDefault()}>
+      {errores.coloniaId && <p className="aviso">Elige una colonia en el mapa para cargar sus datos.</p>}
+
       <SeccionTuberia valores={valores} onCambio={cambiar} errores={erroresVisibles} materiales={materiales} onAyuda={onAyuda} />
       <SeccionZona valores={valores} onCambio={cambiar} errores={erroresVisibles} superficies={superficies} onAyuda={onAyuda} />
       <SeccionLluvia valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
       <SeccionPoblacion valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
-    <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
-    {calculando ? 'Calculando…' : 'Simular'}
-          </button>
+
+      <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
+        {calculando ? 'Calculando…' : 'Simular'}
+      </button>
       {errorGeneral && <p className="error">{errorGeneral}</p>}
     </form>
   );
