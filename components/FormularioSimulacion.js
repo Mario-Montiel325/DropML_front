@@ -28,7 +28,7 @@ export default function FormularioSimulacion({ datosColonia, ubicacion, material
 
   // Al elegir una colonia se llenan los campos; el usuario los puede seguir editando
   useEffect(() => {
-    if (!datosColonia) return;
+    if (!datosColonia) { setValores(VACIO); setTocados({}); return; }
     setValores((actual) => {
       const nuevo = { ...actual };
       for (const campo of Object.keys(VACIO)) {
@@ -82,14 +82,14 @@ export default function FormularioSimulacion({ datosColonia, ubicacion, material
 
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      {errores.coloniaId && <p className="aviso">Elige una colonia en el mapa para cargar sus datos.</p>}
+      {errores.coloniaId && <p className="texto-suave">Elige una colonia en el mapa para cargar sus datos.</p>}
 
       <SeccionTuberia valores={valores} onCambio={cambiar} errores={erroresVisibles} materiales={materiales} onAyuda={onAyuda} />
       <SeccionZona valores={valores} onCambio={cambiar} errores={erroresVisibles} superficies={superficies} onAyuda={onAyuda} />
       <SeccionLluvia valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
       <SeccionPoblacion valores={valores} onCambio={cambiar} errores={erroresVisibles} onAyuda={onAyuda} />
 
-      <button type="button" className="btn-simular" onClick={simular} disabled={hayErrores || calculando}>
+      <button type="button" className="boton" onClick={simular} disabled={hayErrores || calculando}>
         {calculando ? 'Calculando…' : 'Simular'}
       </button>
       {errorGeneral && <p className="error">{errorGeneral}</p>}
