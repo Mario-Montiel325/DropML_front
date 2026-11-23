@@ -34,7 +34,7 @@
     gap: 12px;
 }
 
-.botones .boton {
+.botones :global(.boton) {
     flex: 1;
 }
 
