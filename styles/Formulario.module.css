@@ -1,0 +1,45 @@
+.pagina {
+    display: flex;
+    justify-content: center;
+    padding: 64px 20px;
+}
+
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 440px;
+}
+
+.pie {
+    font-size: 15px;
+    text-align: center;
+}
+
+.datos {
+    display: grid;
+    gap: 16px;
+    margin: 0;
+}
+
+.datos dd {
+    margin: 4px 0 0;
+    font-size: 17px;
+}
+
+.botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.botones .boton {
+    flex: 1;
+}
+
+.aviso {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-riesgo-bajo);
+}
