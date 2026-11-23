@@ -1,21 +1,24 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import GraficaBarras from './GraficaBarras';
+import { api } from '../lib/api';
+import { exportarReporte } from '../lib/pdf';
+import { useHaySesion } from '../lib/useHaySesion';
 import { infoRiesgo, nombreEscenario, formatoNumero, formatoFecha, ESTADOS_TUBERIA } from '../lib/formato';
 import estilos from '../styles/Resultados.module.css';
 
 // Datos que salen en el reporte. 'clave' es el nombre del campo en `datos`:
 // si en las secciones de César se llaman distinto, cámbialo aquí.
 const CAMPOS = [
-  { clave: 'diametro', etiqueta: 'Diámetro de la tubería', unidad: 'm' },
+  { clave: 'diametroM', etiqueta: 'Diámetro de la tubería', unidad: 'm' },
   { clave: 'materialId', etiqueta: 'Material', catalogo: 'materiales' },
-  { clave: 'pendiente', etiqueta: 'Pendiente', unidad: '%' },
-  { clave: 'estado', etiqueta: 'Estado de la tubería', catalogo: 'estados' },
-  { clave: 'area', etiqueta: 'Área de la zona', unidad: 'ha' },
+  { clave: 'pendientePct', etiqueta: 'Pendiente', unidad: '%' },
+  { clave: 'estadoTuberia', etiqueta: 'Estado de la tubería', catalogo: 'estados' },
+  { clave: 'areaHa', etiqueta: 'Área de la zona', unidad: 'ha' },
   { clave: 'superficieId', etiqueta: 'Tipo de superficie', catalogo: 'superficies' },
   { clave: 'periodoRetorno', etiqueta: 'Periodo de retorno', unidad: 'años' },
-  { clave: 'intensidad', etiqueta: 'Intensidad de lluvia', unidad: 'mm/h' },
-  { clave: 'viviendasPorAnio', etiqueta: 'Viviendas nuevas por año' },
-  { clave: 'densidad', etiqueta: 'Densidad de población', unidad: 'hab/ha' },
+  { clave: 'intensidadMmh', etiqueta: 'Intensidad de lluvia', unidad: 'mm/h' },
+  { clave: 'viviendasNuevas', etiqueta: 'Viviendas nuevas por año' },
+  { clave: 'densidadHabHa', etiqueta: 'Densidad de población', unidad: 'hab/ha' },
 ];
 
 // Trae materiales y superficies para mostrar nombres en vez de ids.
