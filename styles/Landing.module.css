@@ -56,6 +56,18 @@
     border-color: var(--color-blanco);
 }
 
+@media (max-width: 1100px) {
+    .navegacion {
+        gap: 24px;
+    }
+}
+
+@media (max-width: 900px) {
+    .navegacion {
+        display: none;
+    }
+}
+
 @media (max-width: 768px) {
     .encabezado {
         height: 72px;
@@ -65,9 +77,20 @@
     .logo {
         font-size: 22px;
     }
+}
 
-    .navegacion {
-        display: none;
+@media (max-width: 600px) {
+    .encabezado {
+        padding: 0 16px;
+    }
+
+    .acciones {
+        gap: 8px;
+    }
+
+    .acciones .boton {
+        padding: 0 14px;
+        font-size: 14px;
     }
 }
 
@@ -139,6 +162,7 @@
 }
 
 .mapaPrevia {
+    isolation: isolate;
     height: 312px;
     overflow: hidden;
     border-radius: 16px;
@@ -183,6 +207,11 @@
     .heroTitulo {
         font-size: 40px;
         line-height: 48px;
+    }
+
+    .heroTexto,
+    .vistaPrevia {
+        flex: none;
     }
 
     .resultadoEjemplo {
@@ -369,8 +398,34 @@
 }
 
 @media (max-width: 600px) {
-    .tablaRiesgo th:nth-child(-n + 2) {
-        width: auto;
+    .panel .tablaContenedor {
+        padding: 8px 20px;
+    }
+
+    .tablaRiesgo thead {
+        display: none;
+    }
+
+    .tablaRiesgo tr {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 16px 0;
+        border-top: 1px solid var(--color-linea);
+    }
+
+    .tablaRiesgo tr:first-child {
+        border-top: 0;
+    }
+
+    .tablaRiesgo td {
+        padding: 0;
+        border-top: 0;
+    }
+
+    .tablaRiesgo td:last-child {
+        grid-column: 1 / -1;
     }
 }
 
