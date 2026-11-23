@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { nombreEscenario, formatoNumero } from '../lib/formato';
-import estilos from './styles/resultados.css';
+import estilos from '../styles/Resultados.module.css';
 
 function agrupar(detalle) {
   if (!Array.isArray(detalle) || detalle.length === 0) return [];

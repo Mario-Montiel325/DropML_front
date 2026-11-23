@@ -3,12 +3,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import GraficaBarras from '../components/GraficaBarras';
 import TablaProyeccion from '../components/TablaProyeccion';
-import DetalleCalculo from '../components/detallecalculo';
-import { leerResultado } from '../lib/resultadoactual';
+import DetalleCalculo from '../components/DetalleCalculo';
+import Reporte from '../components/Reporte';
+import AvisoInvitado from '../components/AvisoInvitado';
+import { useHaySesion } from '../lib/useHaySesion';
+import { leerResultado } from '../lib/resultadoActual';
 import estilos from '../styles/Resultados.module.css';
-import Reporte from '../components/reporte';
-import avisodeinvitado from './avisodeinvitado';
-import { useHaySesion } from '../lib/usehaysesion';
 
 export default function Resultados() {
   const router = useRouter();
@@ -36,6 +36,7 @@ export default function Resultados() {
         <h1>Resultados de la simulación</h1>
         {ubicacion && <p>{ubicacion.colonia}, {ubicacion.alcaldia}</p>}
       </header>
+       {haySesion === false && <AvisoInvitado />}
 
       <section className={estilos.bloque}>
         <h2>Agua que llega vs. capacidad de la tubería</h2>

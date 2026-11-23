@@ -1,4 +1,4 @@
-import proyecciones from './styles/proyecciones.css';
+import estilos from '../styles/Proyecciones.module.css';
 
 const RIESGOS = {
   bajo: { texto: 'Bajo', color: '#2e7d32', fondo: '#e8f5e9' },

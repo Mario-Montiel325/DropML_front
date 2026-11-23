@@ -6,7 +6,7 @@ import SeccionLluvia from './SeccionLluvia';
 import SeccionPoblacion from './SeccionPoblacion';
 import { validar } from '../lib/validaciones';
 import { api } from '../lib/api';
-import { guardarResultado } from '../lib/resultadoactual';
+import { guardarResultado } from '../lib/resultadoActual';
 
 const VACIO = {
   coloniaId: '',
