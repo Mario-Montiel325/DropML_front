@@ -71,4 +71,45 @@
     position: sticky;
     top: 24px;
   }
+  /* Celular: una columna, letra de 16px (evita el zoom automático en iPhone),
+   botones de ayuda cómodos de tocar y el botón Simular siempre a la vista */
+@media (max-width: 640px) {
+  .pagina {
+    gap: 16px;
+    padding: 24px 16px 96px;
+  }
+
+  .encabezado h1 {
+    font-size: 26px;
+  }
+
+  .mapa {
+    height: 280px;
+  }
+
+  .selector {
+    padding: 16px;
+  }
+
+  .pagina :global(.seccion) {
+    padding: 20px;
+  }
+
+  .pagina :global(.seccion) :global(.campo-control) input,
+  .pagina :global(.seccion) :global(.campo-control) select {
+    font-size: 16px;
+  }
+
+  .pagina :global(.btn-ayuda) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pagina form > :global(.boton) {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    box-shadow: var(--sombra-tarjeta);
+  }
+}
 }
