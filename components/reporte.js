@@ -1,0 +1,145 @@
+import { useEffect, useState } from 'react';
+import GraficaBarras from './GraficaBarras';
+import { infoRiesgo, nombreEscenario, formatoNumero, formatoFecha, ESTADOS_TUBERIA } from '../lib/formato';
+import estilos from '../styles/Resultados.module.css';
+
+// Datos que salen en el reporte. 'clave' es el nombre del campo en `datos`:
+// si en las secciones de César se llaman distinto, cámbialo aquí.
+const CAMPOS = [
+  { clave: 'diametro', etiqueta: 'Diámetro de la tubería', unidad: 'm' },
+  { clave: 'materialId', etiqueta: 'Material', catalogo: 'materiales' },
+  { clave: 'pendiente', etiqueta: 'Pendiente', unidad: '%' },
+  { clave: 'estado', etiqueta: 'Estado de la tubería', catalogo: 'estados' },
+  { clave: 'area', etiqueta: 'Área de la zona', unidad: 'ha' },
+  { clave: 'superficieId', etiqueta: 'Tipo de superficie', catalogo: 'superficies' },
+  { clave: 'periodoRetorno', etiqueta: 'Periodo de retorno', unidad: 'años' },
+  { clave: 'intensidad', etiqueta: 'Intensidad de lluvia', unidad: 'mm/h' },
+  { clave: 'viviendasPorAnio', etiqueta: 'Viviendas nuevas por año' },
+  { clave: 'densidad', etiqueta: 'Densidad de población', unidad: 'hab/ha' },
+];
+
+// Trae materiales y superficies para mostrar nombres en vez de ids.
+// (Cuando Mario suba lib/api.js se puede cambiar por api('/api/catalogos').)
+function useCatalogos() {
+  const [catalogos, setCatalogos] = useState({ materiales: [], superficies: [] });
+
+  useEffect(() => {
+    let vigente = true;
+    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/catalogos`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((json) => {
+        const datos = json?.datos ?? json; // por si el back lo manda dentro de { datos }
+        if (vigente && datos?.materiales) setCatalogos(datos);
+      })
+      .catch(() => {}); // si falla, el reporte muestra los ids
+    return () => {
+      vigente = false;
+    };
+  }, []);
+
+  return catalogos;
+}
+
+function valorDe(campo, datos, catalogos) {
+  const valor = datos?.[campo.clave];
+  if (valor === undefined || valor === null || valor === '') return '—';
+  if (campo.catalogo === 'estados') return ESTADOS_TUBERIA[valor] ?? String(valor);
+  if (campo.catalogo) {
+    const item = (catalogos[campo.catalogo] ?? []).find((x) => String(x.id) === String(valor));
+    return item ? item.nombre : String(valor);
+  }
+  return campo.unidad ? `${formatoNumero(valor)} ${campo.unidad}` : formatoNumero(valor);
+}
+
+export default function Reporte({ datos, resultados, ubicacion, fecha }) {
+  const catalogos = useCatalogos();
+  const escenarios = [...(resultados ?? [])].sort((a, b) => a.anios - b.anios);
+  const final = escenarios[escenarios.length - 1];
+  const riesgoFinal = infoRiesgo(final?.riesgo);
+
+  return (
+    <article className={estilos.reporte}>
+      <header className={estilos.reporteEncabezado}>
+        <div>
+          <p className={estilos.marca}>DropML</p>
+          <h2>Reporte de simulación</h2>
+        </div>
+        <dl className={estilos.meta}>
+          <div><dt>Alcaldía</dt><dd>{ubicacion?.alcaldia ?? '—'}</dd></div>
+          <div><dt>Colonia</dt><dd>{ubicacion?.colonia ?? '—'}</dd></div>
+          <div><dt>Fecha</dt><dd>{formatoFecha(fecha ?? Date.now())}</dd></div>
+        </dl>
+      </header>
+
+      {final && (
+        <section className={estilos.veredicto} style={{ borderColor: riesgoFinal.color, background: riesgoFinal.fondo }}>
+          <p>Nivel de riesgo a {final.anios} años</p>
+          <p className={estilos.veredictoNivel} style={{ color: riesgoFinal.color }}>{riesgoFinal.texto}</p>
+          <p>{riesgoFinal.explicacion}</p>
+        </section>
+      )}
+
+      <section>
+        <h3>Datos ingresados</h3>
+        <table className={estilos.tabla}>
+          <tbody>
+            {CAMPOS.map((campo) => (
+              <tr key={campo.clave}>
+                <th scope="row">{campo.etiqueta}</th>
+                <td>{valorDe(campo, datos, catalogos)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h3>Resultados por escenario</h3>
+        <div className={estilos.tablaScroll}>
+          <table className={estilos.tabla}>
+            <thead>
+              <tr>
+                <th>Escenario</th>
+                <th>Viviendas</th>
+                <th>C</th>
+                <th>Q llegada (m³/s)</th>
+                <th>Q capacidad (m³/s)</th>
+                <th>R</th>
+                <th>Riesgo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {escenarios.map((r) => {
+                const info = infoRiesgo(r.riesgo);
+                return (
+                  <tr key={r.anios}>
+                    <td>{nombreEscenario(r.anios)}</td>
+                    <td>{formatoNumero(r.viviendas, 0)}</td>
+                    <td>{formatoNumero(r.coef, 3)}</td>
+                    <td>{formatoNumero(r.qLlegada, 4)}</td>
+                    <td>{formatoNumero(r.qCapacidad, 4)}</td>
+                    <td>{formatoNumero(r.R, 3)}</td>
+                    <td>
+                      <span className={estilos.etiquetaRiesgo} style={{ color: info.color, background: info.fondo }}>
+                        {info.texto}
+                      </span>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h3>Gráfica</h3>
+        <GraficaBarras resultados={escenarios} />
+      </section>
+
+      <p className={estilos.nota}>
+        Estimación con el Método Racional y la ecuación de Manning. Sirve como referencia y no sustituye un estudio de ingeniería.
+      </p>
+    </article>
+  );
+}
