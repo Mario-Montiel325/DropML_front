@@ -13,16 +13,16 @@ export default function SeccionTuberia({ valores, onCambio, errores = {}, materi
   return (
     <fieldset className="seccion">
       <legend>Tubería</legend>
-      <CampoDato etiqueta="Diámetro" nombre="diametro" unidad="m" ejemplo="0.6"
-        valor={valores.diametro} onCambio={onCambio} error={errores.diametro} onAyuda={onAyuda} />
-      <CampoDato etiqueta="Material" nombre="material"
+      <CampoDato etiqueta="Diámetro" nombre="diametroM" unidad="m" ejemplo="0.6"
+        valor={valores.diametroM} onCambio={onCambio} error={errores.diametroM} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Material" nombre="materialId"
         opciones={opcionesMaterial}
-        valor={valores.material} onCambio={onCambio} error={errores.material} onAyuda={onAyuda} />
+        valor={valores.materialId} onCambio={onCambio} error={errores.materialId} onAyuda={onAyuda} />
       <CampoDato etiqueta="Pendiente" nombre="pendiente" unidad="%" ejemplo="1.5"
-        valor={valores.pendiente} onCambio={onCambio} error={errores.pendiente} onAyuda={onAyuda} />
-      <CampoDato etiqueta="Estado de la tubería" nombre="estado"
+        valor={valores.pendiente} onCambio={onCambio} error={errores.pendientePct} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Estado de la tubería" nombre="estadoTuberia"
         opciones={ESTADOS}
-        valor={valores.estado} onCambio={onCambio} error={errores.estado} onAyuda={onAyuda} />
+        valor={valores.estadoTuberia} onCambio={onCambio} error={errores.estadoTuberia} onAyuda={onAyuda} />
     </fieldset>
   );
 }

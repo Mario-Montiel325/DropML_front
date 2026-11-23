@@ -7,11 +7,11 @@ export default function SeccionZona({ valores, onCambio, errores = {}, superfici
   return (
     <fieldset className="seccion">
       <legend>Zona</legend>
-      <CampoDato etiqueta="Área de captación" nombre="area" unidad="ha" ejemplo="10"
-        valor={valores.area} onCambio={onCambio} error={errores.area} onAyuda={onAyuda} />
-      <CampoDato etiqueta="Tipo de superficie" nombre="superficie"
+      <CampoDato etiqueta="Área de captación" nombre="areaHa" unidad="ha" ejemplo="10"
+        valor={valores.areaHa} onCambio={onCambio} error={errores.areaHa} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Tipo de superficie" nombre="superficieId"
         opciones={opcionesSuperficie}
-        valor={valores.superficie} onCambio={onCambio} error={errores.superficie} onAyuda={onAyuda} />
+        valor={valores.superficieId} onCambio={onCambio} error={errores.superficie} onAyuda={onAyuda} />
     </fieldset>
   );
 }

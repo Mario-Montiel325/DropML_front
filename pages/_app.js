@@ -1,7 +1,9 @@
 import { Inter } from 'next/font/google';
+import Layout from '@/components/Layout';
+import { SesionProvider } from '@/context/SesionContext';
+import 'leaflet/dist/leaflet.css';
 import '@/styles/globals.css';
 
-// Next descarga Inter al compilar y la sirve desde tu propio sitio (no depende de Google al abrir la página).
 const inter = Inter({ subsets: ['latin'], weight: ['400', '500', '600', '700'] });
 
 export default function App({ Component, pageProps }) {
@@ -12,7 +14,11 @@ export default function App({ Component, pageProps }) {
           font-family: ${inter.style.fontFamily};
         }
       `}</style>
-      <Component {...pageProps} />
+      <SesionProvider>
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
+      </SesionProvider>
     </>
   );
 }

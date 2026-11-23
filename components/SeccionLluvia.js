@@ -6,8 +6,8 @@ export default function SeccionLluvia({ valores, onCambio, errores = {}, onAyuda
       <legend>Lluvia</legend>
       <CampoDato etiqueta="Periodo de retorno" nombre="periodoRetorno" unidad="años" ejemplo="10"
         valor={valores.periodoRetorno} onCambio={onCambio} error={errores.periodoRetorno} onAyuda={onAyuda} />
-      <CampoDato etiqueta="Intensidad de lluvia" nombre="intensidad" unidad="mm/h" ejemplo="80"
-        valor={valores.intensidad} onCambio={onCambio} error={errores.intensidad} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Intensidad de lluvia" nombre="intensidadMmh" unidad="mm/h" ejemplo="80"
+        valor={valores.intensidadMmh} onCambio={onCambio} error={errores.intensidadMmh} onAyuda={onAyuda} />
     </fieldset>
   );
 }

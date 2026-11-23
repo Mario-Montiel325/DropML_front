@@ -1,0 +1,43 @@
+.bloque { background: #fff; border: 1px solid #dde3ea; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; }
+.bloque h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.ayuda { margin: 0 0 1rem; color: #5b6573; font-size: .95rem; }
+.pestanas { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.pestana, .pestanaActiva { border: 1px solid #1565c0; border-radius: 999px; padding: .35rem .9rem; font: inherit; cursor: pointer; background: #fff; color: #1565c0; }
+.pestanaActiva { background: #1565c0; color: #fff; }
+.pasos { margin: 0; padding-left: 1.25rem; display: grid; gap: .75rem; }
+.paso h3 { margin: 0 0 .25rem; font-size: 1rem; }
+.formula { margin: 0; font-family: ui-monospace, Consolas, monospace; font-size: 1.05rem; }
+.valores { margin: .2rem 0 0; font-family: ui-monospace, Consolas, monospace; color: #5b6573; }
+.resultadoPaso { margin: .2rem 0 0; }
+.pagina { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+.encabezado { margin-bottom: 1.5rem; }
+.encabezado h1 { margin: 0; }
+.encabezado p { margin: .25rem 0 0; color: #5b6573; }
+.cargando { text-align: center; padding: 3rem 1rem; color: #5b6573; }
+.acciones { display: flex; gap: .75rem; flex-wrap: wrap; justify-content: center; }
+.boton { display: inline-block; background: #1565c0; color: #fff; border: none; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; text-decoration: none; cursor: pointer; }
+.boton:disabled { opacity: .5; cursor: not-allowed; }
+.reporte { background: #fff; border: 1px solid #dde3ea; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; color: #1f2933; }
+.reporte section { margin-top: 1.25rem; }
+.reporte h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+.reporteEncabezado { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-bottom: 2px solid #1565c0; padding-bottom: .75rem; }
+.reporteEncabezado h2 { margin: 0; }
+.marca { margin: 0; font-weight: 700; color: #1565c0; letter-spacing: .05em; }
+.meta { display: grid; grid-template-columns: repeat(3, auto); gap: .25rem 1.25rem; margin: 0; }
+.meta dt { font-size: .8rem; color: #5b6573; }
+.meta dd { margin: 0; font-weight: 600; }
+.veredicto { border-left: 6px solid; border-radius: 8px; padding: .75rem 1rem; }
+.veredicto p { margin: .15rem 0; }
+.veredictoNivel { font-size: 1.6rem; font-weight: 700; }
+.tablaScroll { overflow-x: auto; }
+.tabla { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.tabla th, .tabla td { border-bottom: 1px solid #e5e9ef; padding: .45rem .6rem; text-align: left; }
+.tabla thead th { background: #f4f7fb; }
+.etiquetaRiesgo { display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-weight: 600; font-size: .85rem; }
+.nota { margin-top: 1.25rem; font-size: .85rem; color: #5b6573; }
+.barraReporte { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; justify-content: flex-end; margin-bottom: 1rem; }
+.avisoChico { font-size: .88rem; color: #5b6573; }
+.errorTexto { font-size: .9rem; color: #c62828; }
+.avisoInvitado { background: #e8f1fb; border: 1px solid #b6d0f0; border-radius: 12px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; text-align: center; }
+.avisoInvitado p { margin: 0 0 .75rem; font-weight: 600; }
+.botonSecundario { display: inline-block; background: #fff; color: #1565c0; border: 1px solid #1565c0; border-radius: 8px; padding: .6rem 1.2rem; font: inherit; text-decoration: none; cursor: pointer; }

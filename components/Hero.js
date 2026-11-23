@@ -1,5 +1,8 @@
 import Link from 'next/link';
 import estilos from '@/styles/Landing.module.css';
+const Mapa = dynamic(() => import('@/components/Mapa'), { ssr: false });
+const CENTRO_MIGUEL_HIDALGO = [19.4285, -99.2045];
+import dynamic from 'next/dynamic';
 
 export default function Hero() {
     return (
@@ -23,7 +26,9 @@ export default function Hero() {
             </div>
 
             <div className={estilos.vistaPrevia}>
-                <div className={estilos.mapaPrevia} aria-hidden="true" />
+                <div className={estilos.mapaPrevia}>
+                    <Mapa centro={CENTRO_MIGUEL_HIDALGO} zoom={13} />
+                </div>
                 <div className={estilos.resultadoEjemplo}>
                     <div className={estilos.resultadoEncabezado}>
                         <span className="etiqueta-campo">A 10 años · Polanco</span>

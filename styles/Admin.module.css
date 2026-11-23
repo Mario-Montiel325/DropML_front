@@ -1,0 +1,36 @@
+.pagina {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 64px 20px;
+}
+
+.opciones {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.opcion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    height: 100%;
+    color: var(--color-texto);
+    font-weight: 400;
+    transition: transform 0.15s;
+}
+
+.opcion:hover {
+    text-decoration: none;
+    transform: translateY(-2px);
+}
+
+.opcionTitulo {
+    color: var(--color-primario-oscuro);
+}
