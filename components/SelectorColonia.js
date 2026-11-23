@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 
-export default function SelectorColonia({ alcaldiaId }) {
+export default function SelectorColonia({ alcaldiaId, onDatos }) {
   const [resultado, setResultado] = useState({ alcaldiaId: null, colonias: [], error: '' });
   const [seleccion, setSeleccion] = useState({ alcaldiaId: null, coloniaId: '' });
+  const [errorDatos, setErrorDatos] = useState('');
 
   useEffect(() => {
     if (!alcaldiaId) return;
@@ -31,8 +32,22 @@ export default function SelectorColonia({ alcaldiaId }) {
   else if (!listas) textoVacio = 'Cargando colonias…';
   else if (colonias.length === 0) textoVacio = 'Esta alcaldía todavía no tiene colonias';
 
-  function elegir(evento) {
-    setSeleccion({ alcaldiaId, coloniaId: evento.target.value });
+  async function elegir(evento) {
+    const id = evento.target.value;
+    setSeleccion({ alcaldiaId, coloniaId: id });
+    setErrorDatos('');
+
+    if (!id) {
+      onDatos(null);
+      return;
+    }
+
+    try {
+      const datos = await api(`/api/colonias/${id}`);
+      onDatos({ ...datos, coloniaId: datos.id });
+    } catch (error) {
+      setErrorDatos(error.message);
+    }
   }
 
   return (
@@ -47,6 +62,7 @@ export default function SelectorColonia({ alcaldiaId }) {
         ))}
       </select>
       {listas && resultado.error && <p className="error">{resultado.error}</p>}
+      {errorDatos && <p className="error">{errorDatos}</p>}
     </div>
   );
 }
