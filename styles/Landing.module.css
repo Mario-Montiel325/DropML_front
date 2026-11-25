@@ -193,6 +193,12 @@
     line-height: 1.2;
 }
 
+.resultadoAyuda {
+    max-width: 260px;
+    font-size: 14px;
+    color: var(--color-texto-suave);
+}
+
 @media (max-width: 1024px) {
     .hero {
         flex-direction: column;
@@ -556,4 +562,4 @@
     .pieCreditos {
         text-align: left;
     }
-}
+}
