@@ -22,16 +22,13 @@ const CAMPOS = [
 ];
 
 // Trae materiales y superficies para mostrar nombres en vez de ids.
-// (Cuando Mario suba lib/api.js se puede cambiar por api('/api/catalogos').)
 function useCatalogos() {
   const [catalogos, setCatalogos] = useState({ materiales: [], superficies: [] });
 
   useEffect(() => {
     let vigente = true;
-    fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/catalogos`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((json) => {
-        const datos = json?.datos ?? json; // por si el back lo manda dentro de { datos }
+    api('/api/catalogos')
+      .then((datos) => {
         if (vigente && datos?.materiales) setCatalogos(datos);
       })
       .catch(() => {}); // si falla, el reporte muestra los ids
@@ -56,93 +53,126 @@ function valorDe(campo, datos, catalogos) {
 
 export default function Reporte({ datos, resultados, ubicacion, fecha }) {
   const catalogos = useCatalogos();
+  const haySesion = useHaySesion();
+  const refReporte = useRef(null);
+  const [exportando, setExportando] = useState(false);
+  const [errorPdf, setErrorPdf] = useState('');
+
   const escenarios = [...(resultados ?? [])].sort((a, b) => a.anios - b.anios);
   const final = escenarios[escenarios.length - 1];
   const riesgoFinal = infoRiesgo(final?.riesgo);
 
+  async function exportar() {
+    setExportando(true);
+    setErrorPdf('');
+    try {
+      await exportarReporte(refReporte.current, `reporte-dropml-${ubicacion?.colonia ?? 'simulacion'}`);
+    } catch (e) {
+      console.error(e);
+      setErrorPdf('No se pudo generar el PDF. Intenta de nuevo.');
+    } finally {
+      setExportando(false);
+    }
+  }
+
   return (
-    <article className={estilos.reporte}>
-      <header className={estilos.reporteEncabezado}>
-        <div>
-          <p className={estilos.marca}>DropML</p>
-          <h2>Reporte de simulación</h2>
-        </div>
-        <dl className={estilos.meta}>
-          <div><dt>Alcaldía</dt><dd>{ubicacion?.alcaldia ?? '—'}</dd></div>
-          <div><dt>Colonia</dt><dd>{ubicacion?.colonia ?? '—'}</dd></div>
-          <div><dt>Fecha</dt><dd>{formatoFecha(fecha ?? Date.now())}</dd></div>
-        </dl>
-      </header>
+    <>
+      <div className={estilos.acciones}>
+        <button
+          type="button"
+          className={estilos.boton}
+          onClick={exportar}
+          disabled={!haySesion || exportando}
+        >
+          {exportando ? 'Generando PDF…' : 'Exportar PDF'}
+        </button>
+        {haySesion === false && <p className={estilos.ayuda}>Inicia sesión para exportar el reporte en PDF.</p>}
+        {errorPdf && <p className={estilos.errorTexto}>{errorPdf}</p>}
+      </div>
 
-      {final && (
-        <section className={estilos.veredicto} style={{ borderColor: riesgoFinal.color, background: riesgoFinal.fondo }}>
-          <p>Nivel de riesgo a {final.anios} años</p>
-          <p className={estilos.veredictoNivel} style={{ color: riesgoFinal.color }}>{riesgoFinal.texto}</p>
-          <p>{riesgoFinal.explicacion}</p>
-        </section>
-      )}
+      <article className={estilos.reporte} ref={refReporte}>
+        <header className={estilos.reporteEncabezado}>
+          <div>
+            <p className={estilos.marca}>DropML</p>
+            <h2>Reporte de simulación</h2>
+          </div>
+          <dl className={estilos.meta}>
+            <div><dt>Alcaldía</dt><dd>{ubicacion?.alcaldia ?? '—'}</dd></div>
+            <div><dt>Colonia</dt><dd>{ubicacion?.colonia ?? '—'}</dd></div>
+            <div><dt>Fecha</dt><dd>{formatoFecha(fecha ?? Date.now())}</dd></div>
+          </dl>
+        </header>
 
-      <section>
-        <h3>Datos ingresados</h3>
-        <table className={estilos.tabla}>
-          <tbody>
-            {CAMPOS.map((campo) => (
-              <tr key={campo.clave}>
-                <th scope="row">{campo.etiqueta}</th>
-                <td>{valorDe(campo, datos, catalogos)}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+        {final && (
+          <section className={estilos.veredicto} style={{ borderColor: riesgoFinal.color, background: riesgoFinal.fondo }}>
+            <p>Nivel de riesgo a {final.anios} años</p>
+            <p className={estilos.veredictoNivel} style={{ color: riesgoFinal.color }}>{riesgoFinal.texto}</p>
+            <p>{riesgoFinal.explicacion}</p>
+          </section>
+        )}
 
-      <section>
-        <h3>Resultados por escenario</h3>
-        <div className={estilos.tablaScroll}>
+        <section>
+          <h3>Datos ingresados</h3>
           <table className={estilos.tabla}>
-            <thead>
-              <tr>
-                <th>Escenario</th>
-                <th>Viviendas</th>
-                <th>C</th>
-                <th>Q llegada (m³/s)</th>
-                <th>Q capacidad (m³/s)</th>
-                <th>R</th>
-                <th>Riesgo</th>
-              </tr>
-            </thead>
             <tbody>
-              {escenarios.map((r) => {
-                const info = infoRiesgo(r.riesgo);
-                return (
-                  <tr key={r.anios}>
-                    <td>{nombreEscenario(r.anios)}</td>
-                    <td>{formatoNumero(r.viviendas, 0)}</td>
-                    <td>{formatoNumero(r.coef, 3)}</td>
-                    <td>{formatoNumero(r.qLlegada, 4)}</td>
-                    <td>{formatoNumero(r.qCapacidad, 4)}</td>
-                    <td>{formatoNumero(r.R, 3)}</td>
-                    <td>
-                      <span className={estilos.etiquetaRiesgo} style={{ color: info.color, background: info.fondo }}>
-                        {info.texto}
-                      </span>
-                    </td>
-                  </tr>
-                );
-              })}
+              {CAMPOS.map((campo) => (
+                <tr key={campo.clave}>
+                  <th scope="row">{campo.etiqueta}</th>
+                  <td>{valorDe(campo, datos, catalogos)}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
-        </div>
-      </section>
+        </section>
 
-      <section>
-        <h3>Gráfica</h3>
-        <GraficaBarras resultados={escenarios} />
-      </section>
+        <section>
+          <h3>Resultados por escenario</h3>
+          <div className={estilos.tablaScroll}>
+            <table className={estilos.tabla}>
+              <thead>
+                <tr>
+                  <th>Escenario</th>
+                  <th>Viviendas</th>
+                  <th>C</th>
+                  <th>Q llegada (m³/s)</th>
+                  <th>Q capacidad (m³/s)</th>
+                  <th>R</th>
+                  <th>Riesgo</th>
+                </tr>
+              </thead>
+              <tbody>
+                {escenarios.map((r) => {
+                  const info = infoRiesgo(r.riesgo);
+                  return (
+                    <tr key={r.anios}>
+                      <td>{nombreEscenario(r.anios)}</td>
+                      <td>{formatoNumero(r.viviendas, 0)}</td>
+                      <td>{formatoNumero(r.coef, 3)}</td>
+                      <td>{formatoNumero(r.qLlegada, 4)}</td>
+                      <td>{formatoNumero(r.qCapacidad, 4)}</td>
+                      <td>{formatoNumero(r.R, 3)}</td>
+                      <td>
+                        <span className={estilos.etiquetaRiesgo} style={{ color: info.color, background: info.fondo }}>
+                          {info.texto}
+                        </span>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
 
-      <p className={estilos.nota}>
-        Estimación con el Método Racional y la ecuación de Manning. Sirve como referencia y no sustituye un estudio de ingeniería.
-      </p>
-    </article>
+        <section>
+          <h3>Gráfica</h3>
+          <GraficaBarras resultados={escenarios} />
+        </section>
+
+        <p className={estilos.nota}>
+          Estimación con el Método Racional y la ecuación de Manning. Sirve como referencia y no sustituye un estudio de ingeniería.
+        </p>
+      </article>
+    </>
   );
 }
