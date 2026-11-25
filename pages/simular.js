@@ -1,8 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import FormularioSimulacion from '../components/FormularioSimulacion';
 import SelectorColonia from '../components/SelectorColonia';
+import BuscadorCP from '../components/BuscadorCP';
 import { api } from '../lib/api';
 import estilos from '../styles/Simular.module.css';
 
@@ -16,7 +17,10 @@ export default function Simular() {
   const [catalogos, setCatalogos] = useState({ materiales: [], superficies: [] });
   const [errorCatalogos, setErrorCatalogos] = useState('');
   const [alcaldiaId, setAlcaldiaId] = useState(null);
+  const [coloniaId, setColoniaId] = useState('');
   const [datosColonia, setDatosColonia] = useState(null); // null = ninguna colonia elegida
+  const [errorColonia, setErrorColonia] = useState('');
+  const ultimaPeticion = useRef(0);
 
   // Materiales y superficies para los menús del formulario
   useEffect(() => {
@@ -25,10 +29,33 @@ export default function Simular() {
       .catch(() => setErrorCatalogos('No se pudieron cargar los materiales y superficies. Recarga la página.'));
   }, []);
 
+  // Pide los datos precargados de la colonia. Si eligen otra antes de que llegue la respuesta,
+  // la respuesta vieja se ignora (por eso el contador ultimaPeticion).
+  async function elegirColonia(id) {
+    const peticion = ++ultimaPeticion.current;
+    setColoniaId(String(id));
+    setDatosColonia(null);
+    setErrorColonia('');
+    if (!id) return;
+
+    try {
+      const datos = await api(`/api/colonias/${id}`);
+      if (peticion === ultimaPeticion.current) setDatosColonia({ ...datos, coloniaId: datos.id });
+    } catch (error) {
+      if (peticion === ultimaPeticion.current) setErrorColonia(error.message);
+    }
+  }
+
   // Al cambiar de alcaldía se descarta la colonia anterior
   function elegirAlcaldia(id) {
     setAlcaldiaId(id);
-    setDatosColonia(null);
+    elegirColonia('');
+  }
+
+  // Con el código postal se elige la alcaldía (su pin se pinta) y, si solo hay una colonia, también la colonia
+  function usarCodigoPostal(colonias) {
+    setAlcaldiaId(colonias[0].alcaldiaId);
+    elegirColonia(colonias.length === 1 ? colonias[0].id : '');
   }
 
   // Se muestra en la pantalla de resultados
@@ -44,7 +71,7 @@ export default function Simular() {
         <header className={estilos.encabezado}>
           <h1>Simula tu drenaje</h1>
           <ol className={estilos.pasos}>
-            <li>Elige una alcaldía en el mapa</li>
+            <li>Escribe tu código postal o elige tu alcaldía en el mapa</li>
             <li>Elige tu colonia</li>
             <li>Revisa los datos que se cargan</li>
             <li>Presiona Simular</li>
@@ -53,10 +80,11 @@ export default function Simular() {
 
         <div className={`tarjeta ${estilos.bloqueMapa}`}>
           <div className={estilos.mapa}>
-            <Mapa onSeleccionarAlcaldia={elegirAlcaldia} />
+            <Mapa seleccionadaId={alcaldiaId} onSeleccionarAlcaldia={elegirAlcaldia} />
           </div>
           <div className={estilos.selector}>
-            <SelectorColonia alcaldiaId={alcaldiaId} onDatos={setDatosColonia} />
+            <BuscadorCP onEncontrado={usarCodigoPostal} />
+            <SelectorColonia alcaldiaId={alcaldiaId} coloniaId={coloniaId} onElegir={elegirColonia} error={errorColonia} />
           </div>
         </div>
 
@@ -71,4 +99,4 @@ export default function Simular() {
       </section>
     </>
   );
-}
+}
