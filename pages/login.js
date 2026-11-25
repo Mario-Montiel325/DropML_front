@@ -5,16 +5,12 @@ import { useRouter } from 'next/router';
 import CampoFormulario from '@/components/CampoFormulario';
 import { useSesion } from '@/context/SesionContext';
 import { api } from '@/lib/api';
+import { destinoSeguro } from '@/lib/destino';
 import estilos from '@/styles/Formulario.module.css';
-
-function destinoSeguro(volver) {
-    if (typeof volver !== 'string') return null;
-    if (!volver.startsWith('/') || volver.startsWith('//')) return null;
-    return volver;
-}
 
 export default function Login() {
     const router = useRouter();
+    const volver = destinoSeguro(router.query.volver);
     const { iniciarSesion } = useSesion();
     const [datos, setDatos] = useState({ correo: '', contrasena: '' });
     const [errores, setErrores] = useState({});
@@ -42,7 +38,7 @@ export default function Login() {
             iniciarSesion(respuesta);
 
             if (respuesta.usuario.rol === 'admin') router.push('/admin');
-            else router.push(destinoSeguro(router.query.volver) || '/simular');
+            else router.push(volver || '/simular');
         } catch (error) {
             setMensaje(error.message);
             setEnviando(false);
@@ -89,7 +85,7 @@ export default function Login() {
                     </button>
 
                     <p className={estilos.pie}>
-                        ¿No tienes cuenta? <Link href="/registro">Crea una</Link>
+                        ¿No tienes cuenta? <Link href={volver ? `/registro?volver=${encodeURIComponent(volver)}` : '/registro'}>Crea una</Link>
                     </p>
                 </form>
             </section>
