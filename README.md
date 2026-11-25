@@ -38,3 +38,12 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/pages/building-your-application/deploying) for more details.
+
+## Seguridad (páginas de resultados, reporte, historial y ayuda)
+
+Revisado contra la hoja Seguridad:
+- Todo texto se muestra con JSX (`{texto}`), que React escapa; no se usa `dangerouslySetInnerHTML` ni `innerHTML`.
+- No hay llaves ni secretos en el front: la única variable es `NEXT_PUBLIC_API_URL`.
+- La sesión vive en sessionStorage (se borra al cerrar la pestaña) y nunca se guarda la contraseña.
+- El botón de PDF solo se activa con sesión, pero quien decide qué datos ve cada usuario es el back (filtra por el token).
+- El historial y su detalle piden los datos con el token; si una simulación no es del usuario, el back responde 404 y la página lo muestra.

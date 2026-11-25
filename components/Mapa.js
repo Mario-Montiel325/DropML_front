@@ -18,10 +18,14 @@ const OPCIONES_ICONO = {
 const ICONO = L.icon(OPCIONES_ICONO);
 const ICONO_SELECCIONADO = L.icon({ ...OPCIONES_ICONO, className: 'pin-seleccionado' });
 
-export default function Mapa({ centro = CENTRO_CDMX, zoom = 11, onSeleccionarAlcaldia }) {
+// seleccionadaId es opcional: si la página lo manda, ella decide qué pin está elegido
+// (por ejemplo, al buscar por código postal). Si no lo manda, el mapa lo controla solo.
+export default function Mapa({ centro = CENTRO_CDMX, zoom = 11, seleccionadaId, onSeleccionarAlcaldia }) {
     const mapaRef = useRef(null);
     const [alcaldias, setAlcaldias] = useState([]);
-    const [seleccionadaId, setSeleccionadaId] = useState(null);
+    const [seleccionInterna, setSeleccionInterna] = useState(null);
+    const controlado = seleccionadaId !== undefined;
+    const elegidaId = controlado ? seleccionadaId : seleccionInterna;
 
     useEffect(() => {
         api('/api/alcaldias')
@@ -29,9 +33,14 @@ export default function Mapa({ centro = CENTRO_CDMX, zoom = 11, onSeleccionarAlc
             .catch((error) => console.error(error.message));
     }, []);
 
+    // Cada vez que cambia la alcaldía elegida (por clic o por código postal) el mapa vuela hacia ella
+    useEffect(() => {
+        const alcaldia = alcaldias.find((a) => a.id === elegidaId);
+        if (alcaldia) mapaRef.current?.flyTo([alcaldia.latitud, alcaldia.longitud], 13);
+    }, [elegidaId, alcaldias]);
+
     function seleccionar(alcaldia) {
-        setSeleccionadaId(alcaldia.id);
-        mapaRef.current?.flyTo([alcaldia.latitud, alcaldia.longitud], 13);
+        if (!controlado) setSeleccionInterna(alcaldia.id);
         onSeleccionarAlcaldia?.(alcaldia.id);
     }
 
@@ -51,7 +60,7 @@ export default function Mapa({ centro = CENTRO_CDMX, zoom = 11, onSeleccionarAlc
                 <Marker
                     key={alcaldia.id}
                     position={[alcaldia.latitud, alcaldia.longitud]}
-                    icon={alcaldia.id === seleccionadaId ? ICONO_SELECCIONADO : ICONO}
+                    icon={alcaldia.id === elegidaId ? ICONO_SELECCIONADO : ICONO}
                     eventHandlers={{ click: () => seleccionar(alcaldia) }}
                 >
                     <Tooltip>{alcaldia.nombre}</Tooltip>
@@ -59,4 +68,4 @@ export default function Mapa({ centro = CENTRO_CDMX, zoom = 11, onSeleccionarAlc
             ))}
         </MapContainer>
     );
-}
+}
