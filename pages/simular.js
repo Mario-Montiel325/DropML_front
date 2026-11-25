@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'; // ← modal: se agregó useCallback
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import FormularioSimulacion from '../components/FormularioSimulacion';
 import SelectorColonia from '../components/SelectorColonia';
 import BuscadorCP from '../components/BuscadorCP';
+import ModalGuia from '../components/ModalGuia'; // ← modal
 import { api } from '../lib/api';
 import estilos from '../styles/Simular.module.css';
 
@@ -21,6 +22,11 @@ export default function Simular() {
   const [datosColonia, setDatosColonia] = useState(null); // null = ninguna colonia elegida
   const [errorColonia, setErrorColonia] = useState('');
   const ultimaPeticion = useRef(0);
+
+  // ← modal: qué guía está abierta (la clave del campo, por ejemplo 'diametroM'), o null si ninguna
+  const [guia, setGuia] = useState(null);
+  // ← modal: función estable para cerrar (el modal la usa dentro de un useEffect)
+  const cerrarGuia = useCallback(() => setGuia(null), []);
 
   // Materiales y superficies para los menús del formulario
   useEffect(() => {
@@ -95,8 +101,12 @@ export default function Simular() {
           ubicacion={ubicacion}
           materiales={catalogos.materiales}
           superficies={catalogos.superficies}
+          onAyuda={setGuia} // ← modal: el "?" de cada campo abre su guía
         />
       </section>
+
+      {/* ← modal: la guía del campo elegido; se ve encima de todo */}
+      <ModalGuia clave={guia} abierto={guia !== null} onCerrar={cerrarGuia} />
     </>
   );
-}
+}

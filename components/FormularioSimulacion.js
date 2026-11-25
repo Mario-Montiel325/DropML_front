@@ -19,6 +19,7 @@ const VACIO = {
 // datosColonia: lo que manda onDatos(datos) del SelectorColonia de Mario
 // ubicacion: { colonia, alcaldia } para mostrarla en resultados (la manda la página)
 // materiales y superficies: listas de GET /api/catalogos
+// onAyuda(nombre): se llama al dar clic en el "?" de un campo (la página abre la guía)
 export default function FormularioSimulacion({ datosColonia, ubicacion, materiales = [], superficies = [], onAyuda }) {
   const router = useRouter();
   const [valores, setValores] = useState(VACIO);
@@ -35,7 +36,7 @@ export default function FormularioSimulacion({ datosColonia, ubicacion, material
         const dato = datosColonia[campo];
         if (dato !== undefined && dato !== null) nuevo[campo] = String(dato);
       }
-      // El id de la colonia puede venir como coloniaId o como id (confirmar con Mario)
+      // El id de la colonia puede venir como coloniaId o como id
       const idColonia = datosColonia.coloniaId ?? datosColonia.id;
       if (idColonia !== undefined && idColonia !== null) nuevo.coloniaId = String(idColonia);
       return nuevo;
