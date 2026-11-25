@@ -3,7 +3,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import estilos from '@/styles/Landing.module.css';
 import { infoRiesgo } from '@/lib/formato';
-import { coloniaConMasRiesgo } from '@/lib/riesgoAlcaldia';
+import { ejemploDeAlcaldia } from '@/lib/riesgoAlcaldia';
 
 const Mapa = dynamic(() => import('@/components/Mapa'), { ssr: false });
 const CENTRO_MIGUEL_HIDALGO = [19.4285, -99.2045];
@@ -19,14 +19,14 @@ function TarjetaRiesgo({ resumen }) {
                 </div>
                 <p className={estilos.resultadoValor}>R = {Number(resumen.R).toFixed(2)}</p>
                 <p className={estilos.resultadoAyuda}>
-                    La colonia con más riesgo de {resumen.alcaldia} ({resumen.revisadas} revisadas)
+                    Ejemplo real de {resumen.alcaldia}. Simula la tuya para ver su riesgo.
                 </p>
             </>
         );
     }
 
     let texto = 'Da clic en un pin del mapa para ver el riesgo real de esa alcaldía.';
-    if (resumen.estado === 'cargando') texto = 'Calculando el riesgo de sus colonias…';
+    if (resumen.estado === 'cargando') texto = 'Calculando…';
     if (resumen.estado === 'vacio') texto = 'Esta alcaldía todavía no tiene colonias.';
     if (resumen.estado === 'error') texto = 'No se pudo calcular. Intenta de nuevo en unos segundos.';
 
@@ -47,7 +47,7 @@ export default function Hero() {
         const peticion = ++ultimaPeticion.current;
         setResumen({ estado: 'cargando' });
         try {
-            const resultado = await coloniaConMasRiesgo(alcaldiaId);
+            const resultado = await ejemploDeAlcaldia(alcaldiaId);
             if (peticion !== ultimaPeticion.current) return;
             setResumen(resultado ? { estado: 'listo', ...resultado } : { estado: 'vacio' });
         } catch {
