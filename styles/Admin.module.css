@@ -34,18 +34,3 @@
 .opcionTitulo {
     color: var(--color-primario-oscuro);
 }
-.encabezadoAdmin { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.filtros { display: flex; gap: .75rem; flex-wrap: wrap; margin: 1rem 0; }
-.filtros select, .filtros input { padding: .5rem .65rem; border: 1px solid #cfd8e3; border-radius: 8px; font: inherit; min-width: 220px; }
-.contador { margin: 0 0 .5rem; font-size: .9rem; color: #5b6573; }
-.tablaScroll { overflow-x: auto; margin-bottom: 1.5rem; }
-.tabla { width: 100%; border-collapse: collapse; font-size: .92rem; }
-.tabla th, .tabla td { border-bottom: 1px solid #e5e9ef; padding: .5rem .6rem; text-align: left; white-space: nowrap; }
-.tabla thead th { background: #f4f7fb; }
-.estado { display: inline-block; border-radius: 999px; padding: .1rem .6rem; font-size: .82rem; font-weight: 600; }
-.activo { background: #e8f5e9; color: #2e7d32; }
-.inactivo { background: #ffebee; color: #c62828; }
-.formulario { display: grid; gap: 1rem; max-width: 760px; }
-.exito { color: #2e7d32; font-weight: 600; }
-.botonChico { padding: .35rem .8rem; border-radius: 8px; border: 1px solid #1565c0; background: #fff; color: #1565c0; font: inherit; cursor: pointer; }
-.botonChico:disabled { opacity: .5; cursor: not-allowed; }
