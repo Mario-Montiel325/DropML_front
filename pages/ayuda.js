@@ -1,5 +1,13 @@
 import Link from 'next/link';
 import estilos from '../styles/Resultados.module.css';
+import { infoRiesgo } from '../lib/formato';
+import { GUIA_DATOS } from '../lib/guiaDatos';
+
+const NIVELES = [
+  { clave: 'bajo', rango: 'R ≤ 0.70' },
+  { clave: 'moderado', rango: '0.70 < R ≤ 1.00' },
+  { clave: 'alto', rango: 'R > 1.00' },
+];
 
 export default function Ayuda() {
   return (
@@ -60,9 +68,58 @@ export default function Ayuda() {
         </div>
       </section>
 
-      {/* SECCION 3 */}
+      <section className={estilos.bloque} id="resultados">
+        <h2>3. Cómo leer los resultados</h2>
+        <p>
+          DropML compara el agua que <strong>llega</strong> a la tubería con la que la tubería{' '}
+          <strong>puede llevar</strong>. Dividir una entre la otra da <strong>R</strong>:
+        </p>
+        <p className={estilos.formula}>R = caudal que llega ÷ capacidad de la tubería</p>
+
+        <div className={estilos.tablaScroll}>
+          <table className={estilos.tabla}>
+            <thead>
+              <tr>
+                <th>Nivel</th>
+                <th>Cuándo</th>
+                <th>Qué significa</th>
+              </tr>
+            </thead>
+            <tbody>
+              {NIVELES.map(({ clave, rango }) => {
+                const info = infoRiesgo(clave);
+                return (
+                  <tr key={clave}>
+                    <td>
+                      <span className={estilos.etiquetaRiesgo} style={{ color: info.color, background: info.fondo }}>
+                        {info.texto}
+                      </span>
+                    </td>
+                    <td>{rango}</td>
+                    <td>{info.explicacion}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+
+        <h3>La gráfica</h3>
+        <ul className={estilos.pasosUso}>
+          <li>Hay tres grupos de barras: <strong>actual</strong>, <strong>a 5 años</strong> y <strong>a 10 años</strong>.</li>
+          <li>En cada grupo, una barra es el agua que llega (su color indica el riesgo) y la otra es lo que puede llevar la tubería.</li>
+          <li>Si la barra de lo que llega es más alta que la de capacidad, la tubería se satura en ese escenario.</li>
+          <li>A 5 y 10 años llega más agua porque las viviendas nuevas cubren suelo y la lluvia ya no se absorbe.</li>
+        </ul>
+
+        <h3>La tabla y el detalle</h3>
+        <p>
+          La tabla de proyección muestra los números de cada escenario. El detalle del cálculo muestra cada fórmula
+          con los valores que se usaron, por si quieres revisar de dónde sale el resultado.
+        </p>
+      </section>
+
     </div>
   );
 }
 
-import { GUIA_DATOS } from '../lib/guiaDatos';
