@@ -13,6 +13,13 @@ const Mapa = dynamic(() => import('../components/Mapa'), {
   loading: () => <p className="texto-suave">Cargando mapa…</p>,
 });
 
+const PASOS = [
+  'Escribe tu código postal o toca tu alcaldía en el mapa',
+  'Elige tu colonia',
+  'Revisa los datos que se cargan',
+  'Presiona Simular',
+];
+
 export default function Simular() {
   const [catalogos, setCatalogos] = useState({ materiales: [], superficies: [] });
   const [errorCatalogos, setErrorCatalogos] = useState('');
@@ -70,15 +77,17 @@ export default function Simular() {
       <section className={estilos.pagina}>
         <header className={estilos.encabezado}>
           <h1>Simula tu drenaje</h1>
-          <ol className={estilos.pasos}>
-            <li>Escribe tu código postal o elige tu alcaldía en el mapa</li>
-            <li>Elige tu colonia</li>
-            <li>Revisa los datos que se cargan</li>
-            <li>Presiona Simular</li>
-          </ol>
         </header>
 
         <div className={`tarjeta ${estilos.bloqueMapa}`}>
+          <ol className={estilos.pasos}>
+            {PASOS.map((paso, i) => (
+              <li key={paso}>
+                <span className={estilos.numeroPaso} aria-hidden="true">{i + 1}</span>
+                {paso}
+              </li>
+            ))}
+          </ol>
           <div className={estilos.mapa}>
             <Mapa seleccionadaId={alcaldiaId} onSeleccionarAlcaldia={elegirAlcaldia} />
           </div>

@@ -13,12 +13,48 @@
   gap: 12px;
 }
 
+/* Los pasos van dentro de la tarjeta, como una barra arriba del mapa */
 .pasos {
   display: grid;
-  gap: 4px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px 24px;
   margin: 0;
-  padding-left: 20px;
+  padding: 16px 24px;
+  list-style: none;
+  border-bottom: 1px solid var(--color-linea);
+  font-size: 14px;
   color: var(--color-texto-suave);
+}
+
+.pasos li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.numeroPaso {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-primario);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-blanco);
+}
+
+@media (max-width: 900px) {
+  .pasos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .pasos {
+    grid-template-columns: 1fr;
+  }
 }
 
 .pagina .bloqueMapa {
