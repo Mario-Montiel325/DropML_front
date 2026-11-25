@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import CampoFormulario from '@/components/CampoFormulario';
 import { useSesion } from '@/context/SesionContext';
 import { api } from '@/lib/api';
+import { destinoSeguro } from '@/lib/destino';
 import estilos from '@/styles/Formulario.module.css';
 
 const VACIO = { nombre: '', correo: '', contrasena: '', confirmacion: '' };
@@ -20,6 +21,7 @@ function validar(datos) {
 
 export default function Registro() {
     const router = useRouter();
+    const volver = destinoSeguro(router.query.volver);
     const { iniciarSesion } = useSesion();
     const [datos, setDatos] = useState(VACIO);
     const [errores, setErrores] = useState({});
@@ -46,7 +48,7 @@ export default function Registro() {
                 datos: { nombre: datos.nombre, correo: datos.correo, contrasena: datos.contrasena },
             });
             iniciarSesion(respuesta);
-            router.push('/');
+            router.push(volver || '/simular');
         } catch (error) {
             if (error.estado === 409) {
                 setErrores({ correo: error.message });
@@ -115,7 +117,7 @@ export default function Registro() {
                     </button>
 
                     <p className={estilos.pie}>
-                        ¿Ya tienes cuenta? <Link href="/login">Inicia sesión</Link>
+                        ¿Ya tienes cuenta? <Link href={volver ? `/login?volver=${encodeURIComponent(volver)}` : '/login'}>Inicia sesión</Link>
                     </p>
                 </form>
             </section>

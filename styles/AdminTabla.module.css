@@ -1,0 +1,41 @@
+.desplazable {
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.tabla th,
+.tabla td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--color-linea);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tabla th {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.estado {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-blanco);
+}
+
+.activa {
+  background: var(--color-riesgo-bajo);
+}
+
+.inactiva {
+  background: var(--color-riesgo-alto);
+}

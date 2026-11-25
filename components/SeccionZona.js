@@ -11,7 +11,7 @@ export default function SeccionZona({ valores, onCambio, errores = {}, superfici
         valor={valores.areaHa} onCambio={onCambio} error={errores.areaHa} onAyuda={onAyuda} />
       <CampoDato etiqueta="Tipo de superficie" nombre="superficieId"
         opciones={opcionesSuperficie}
-        valor={valores.superficieId} onCambio={onCambio} error={errores.superficie} onAyuda={onAyuda} />
+        valor={valores.superficieId} onCambio={onCambio} error={errores.superficieId} onAyuda={onAyuda} />
     </fieldset>
   );
 }
