@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'react';
 import { api } from '@/lib/api';
 
-export default function SelectorColonia({ alcaldiaId, onDatos }) {
+// La página decide qué colonia está elegida: así también la puede elegir la búsqueda por código postal.
+export default function SelectorColonia({ alcaldiaId, coloniaId = '', onElegir, error = '' }) {
   const [resultado, setResultado] = useState({ alcaldiaId: null, colonias: [], error: '' });
-  const [seleccion, setSeleccion] = useState({ alcaldiaId: null, coloniaId: '' });
-  const [errorDatos, setErrorDatos] = useState('');
 
   useEffect(() => {
     if (!alcaldiaId) return;
@@ -25,44 +24,30 @@ export default function SelectorColonia({ alcaldiaId, onDatos }) {
 
   const listas = resultado.alcaldiaId === alcaldiaId;
   const colonias = listas ? resultado.colonias : [];
-  const coloniaId = seleccion.alcaldiaId === alcaldiaId ? seleccion.coloniaId : '';
 
   let textoVacio = 'Elige tu colonia';
   if (!alcaldiaId) textoVacio = 'Primero elige una alcaldía en el mapa';
   else if (!listas) textoVacio = 'Cargando colonias…';
   else if (colonias.length === 0) textoVacio = 'Esta alcaldía todavía no tiene colonias';
 
-  async function elegir(evento) {
-    const id = evento.target.value;
-    setSeleccion({ alcaldiaId, coloniaId: id });
-    setErrorDatos('');
-
-    if (!id) {
-      onDatos(null);
-      return;
-    }
-
-    try {
-      const datos = await api(`/api/colonias/${id}`);
-      onDatos({ ...datos, coloniaId: datos.id });
-    } catch (error) {
-      setErrorDatos(error.message);
-    }
-  }
-
   return (
     <div className="campo">
       <label htmlFor="colonia">Colonia</label>
-      <select id="colonia" value={coloniaId} onChange={elegir} disabled={colonias.length === 0}>
+      <select
+        id="colonia"
+        value={String(coloniaId)}
+        onChange={(evento) => onElegir(evento.target.value)}
+        disabled={colonias.length === 0}
+      >
         <option value="">{textoVacio}</option>
         {colonias.map((colonia) => (
-          <option key={colonia.id} value={colonia.id}>
+          <option key={colonia.id} value={String(colonia.id)}>
             {colonia.nombre}
           </option>
         ))}
       </select>
       {listas && resultado.error && <p className="error">{resultado.error}</p>}
-      {errorDatos && <p className="error">{errorDatos}</p>}
+      {error && <p className="error">{error}</p>}
     </div>
   );
 }
