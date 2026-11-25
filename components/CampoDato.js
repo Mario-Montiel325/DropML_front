@@ -40,14 +40,16 @@ export default function CampoDato({
           />
         )}
 
-        <button
-          type="button"
-          className="btn-ayuda"
-          aria-label={`Ayuda sobre ${etiqueta}`}
-          onClick={() => onAyuda && onAyuda(nombre)}
-        >
-          ?
-        </button>
+        {onAyuda && (
+          <button
+            type="button"
+            className="btn-ayuda"
+            aria-label={`Ayuda sobre ${etiqueta}`}
+            onClick={() => onAyuda(nombre)}
+          >
+            ?
+          </button>
+        )}
       </div>
 
       {error && <p className="error">{error}</p>}

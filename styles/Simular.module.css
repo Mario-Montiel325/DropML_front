@@ -111,7 +111,9 @@
     position: sticky;
     top: 24px;
   }
-  /* Celular: una columna, letra de 16px (evita el zoom automático en iPhone),
+}
+
+/* Celular: una columna, letra de 16px (evita el zoom automático en iPhone),
    botones de ayuda cómodos de tocar y el botón Simular siempre a la vista */
 @media (max-width: 640px) {
   .pagina {
@@ -152,4 +154,3 @@
     box-shadow: var(--sombra-tarjeta);
   }
 }
-}
