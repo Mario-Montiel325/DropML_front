@@ -31,9 +31,38 @@ export default function Ayuda() {
         <Link href="/simular" className={estilos.boton}>Ir al simulador</Link>
       </section>
 
-      {/* SECCION 2 */}
+         <section className={estilos.bloque} id="datos">
+        <h2>2. Qué significa cada dato</h2>
+        <p className={estilos.ayuda}>
+          Los datos vienen precargados por colonia. Si conoces un valor más reciente, cámbialo en el formulario.
+        </p>
+        <div className={estilos.tablaScroll}>
+          <table className={estilos.tabla}>
+            <thead>
+              <tr>
+                <th>Dato</th>
+                <th>Qué significa</th>
+                <th>Dónde conseguirlo</th>
+                <th>Valor de referencia</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.entries(GUIA_DATOS).map(([clave, dato]) => (
+                <tr key={clave} id={`dato-${clave}`}>
+                  <th scope="row">{dato.nombre}{dato.unidad ? ` (${dato.unidad})` : ''}</th>
+                  <td>{dato.queEs}</td>
+                  <td>{dato.dondeConseguirlo}</td>
+                  <td>{dato.referencia}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       {/* SECCION 3 */}
     </div>
   );
 }
+
+import { GUIA_DATOS } from '../lib/guiaDatos';
