@@ -1,0 +1,115 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 48px 20px 64px;
+}
+
+.encabezado {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pasos {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding-left: 20px;
+  color: var(--color-texto-suave);
+}
+
+.pagina .bloqueMapa {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* z-index: 0 encierra las capas de Leaflet para que no tapen otros elementos */
+.mapa {
+  position: relative;
+  z-index: 0;
+  height: 360px;
+}
+
+.selector {
+  padding: 20px 24px;
+}
+
+/* Formulario: en celular y tablet va en una columna */
+.pagina form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pagina form > :global(.boton) {
+  align-self: stretch;
+}
+
+/* En pantalla grande: campos a la izquierda y el botón Simular a la derecha */
+@media (min-width: 900px) {
+  .pagina form {
+    display: grid;
+    grid-template-columns: 1fr 260px;
+    gap: 16px 24px;
+    align-items: start;
+  }
+
+  .pagina form > :global(.seccion),
+  .pagina form > p {
+    grid-column: 1;
+  }
+
+  .pagina form > :global(.boton) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+  /* Celular: una columna, letra de 16px (evita el zoom automático en iPhone),
+   botones de ayuda cómodos de tocar y el botón Simular siempre a la vista */
+@media (max-width: 640px) {
+  .pagina {
+    gap: 16px;
+    padding: 24px 16px 96px;
+  }
+
+  .encabezado h1 {
+    font-size: 26px;
+  }
+
+  .mapa {
+    height: 280px;
+  }
+
+  .selector {
+    padding: 16px;
+  }
+
+  .pagina :global(.seccion) {
+    padding: 20px;
+  }
+
+  .pagina :global(.seccion) :global(.campo-control) input,
+  .pagina :global(.seccion) :global(.campo-control) select {
+    font-size: 16px;
+  }
+
+  .pagina :global(.btn-ayuda) {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pagina form > :global(.boton) {
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    box-shadow: var(--sombra-tarjeta);
+  }
+}
+}
