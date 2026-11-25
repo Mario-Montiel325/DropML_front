@@ -26,7 +26,7 @@ export default function DetalleHistorial() {
     let vigente = true;
     api(`/api/simulaciones/${id}`)
       .then((cuerpo) => {
-        if (vigente) setSimulacion(cuerpo?.datos ?? cuerpo);
+        if (vigente) setSimulacion(cuerpo);
       })
       .catch((e) => {
         if (!vigente) return;

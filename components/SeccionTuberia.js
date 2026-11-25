@@ -18,8 +18,8 @@ export default function SeccionTuberia({ valores, onCambio, errores = {}, materi
       <CampoDato etiqueta="Material" nombre="materialId"
         opciones={opcionesMaterial}
         valor={valores.materialId} onCambio={onCambio} error={errores.materialId} onAyuda={onAyuda} />
-      <CampoDato etiqueta="Pendiente" nombre="pendiente" unidad="%" ejemplo="1.5"
-        valor={valores.pendiente} onCambio={onCambio} error={errores.pendientePct} onAyuda={onAyuda} />
+      <CampoDato etiqueta="Pendiente" nombre="pendientePct" unidad="%" ejemplo="1.5"
+        valor={valores.pendientePct} onCambio={onCambio} error={errores.pendientePct} onAyuda={onAyuda} />
       <CampoDato etiqueta="Estado de la tubería" nombre="estadoTuberia"
         opciones={ESTADOS}
         valor={valores.estadoTuberia} onCambio={onCambio} error={errores.estadoTuberia} onAyuda={onAyuda} />

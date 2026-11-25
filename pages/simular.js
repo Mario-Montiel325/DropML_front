@@ -1,10 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react'; // ← modal: se agregó useCallback
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Head from 'next/head';
 import dynamic from 'next/dynamic';
 import FormularioSimulacion from '../components/FormularioSimulacion';
 import SelectorColonia from '../components/SelectorColonia';
 import BuscadorCP from '../components/BuscadorCP';
-import ModalGuia from '../components/ModalGuia'; // ← modal
+import ModalGuia from '../components/ModalGuia';
 import { api } from '../lib/api';
 import estilos from '../styles/Simular.module.css';
 
@@ -13,6 +13,13 @@ const Mapa = dynamic(() => import('../components/Mapa'), {
   ssr: false,
   loading: () => <p className="texto-suave">Cargando mapa…</p>,
 });
+
+const PASOS = [
+  'Escribe tu código postal o toca tu alcaldía en el mapa',
+  'Elige tu colonia',
+  'Revisa los datos que se cargan',
+  'Presiona Simular',
+];
 
 export default function Simular() {
   const [catalogos, setCatalogos] = useState({ materiales: [], superficies: [] });
@@ -23,9 +30,9 @@ export default function Simular() {
   const [errorColonia, setErrorColonia] = useState('');
   const ultimaPeticion = useRef(0);
 
-  // ← modal: qué guía está abierta (la clave del campo, por ejemplo 'diametroM'), o null si ninguna
+  // Qué guía está abierta (la clave del campo, por ejemplo 'diametroM'), o null si ninguna
   const [guia, setGuia] = useState(null);
-  // ← modal: función estable para cerrar (el modal la usa dentro de un useEffect)
+  // Función estable para cerrar (el modal la usa dentro de un useEffect)
   const cerrarGuia = useCallback(() => setGuia(null), []);
 
   // Materiales y superficies para los menús del formulario
@@ -76,15 +83,17 @@ export default function Simular() {
       <section className={estilos.pagina}>
         <header className={estilos.encabezado}>
           <h1>Simula tu drenaje</h1>
-          <ol className={estilos.pasos}>
-            <li>Escribe tu código postal o elige tu alcaldía en el mapa</li>
-            <li>Elige tu colonia</li>
-            <li>Revisa los datos que se cargan</li>
-            <li>Presiona Simular</li>
-          </ol>
         </header>
 
         <div className={`tarjeta ${estilos.bloqueMapa}`}>
+          <ol className={estilos.pasos}>
+            {PASOS.map((paso, i) => (
+              <li key={paso}>
+                <span className={estilos.numeroPaso} aria-hidden="true">{i + 1}</span>
+                {paso}
+              </li>
+            ))}
+          </ol>
           <div className={estilos.mapa}>
             <Mapa seleccionadaId={alcaldiaId} onSeleccionarAlcaldia={elegirAlcaldia} />
           </div>
@@ -101,11 +110,11 @@ export default function Simular() {
           ubicacion={ubicacion}
           materiales={catalogos.materiales}
           superficies={catalogos.superficies}
-          onAyuda={setGuia} // ← modal: el "?" de cada campo abre su guía
+          onAyuda={setGuia}
         />
       </section>
 
-      {/* ← modal: la guía del campo elegido; se ve encima de todo */}
+      {/* La guía del campo elegido; se ve encima de todo */}
       <ModalGuia clave={guia} abierto={guia !== null} onCerrar={cerrarGuia} />
     </>
   );
