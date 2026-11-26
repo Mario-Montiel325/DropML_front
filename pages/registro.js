@@ -6,6 +6,7 @@ import CampoFormulario from '@/components/CampoFormulario';
 import { useSesion } from '@/context/SesionContext';
 import { api } from '@/lib/api';
 import { destinoSeguro } from '@/lib/destino';
+import { revisarContrasena } from '@/lib/contrasena';
 import estilos from '@/styles/Formulario.module.css';
 
 const VACIO = { nombre: '', correo: '', contrasena: '', confirmacion: '' };
@@ -14,7 +15,8 @@ function validar(datos) {
     const errores = {};
     if (datos.nombre.trim().length < 2) errores.nombre = 'Escribe tu nombre';
     if (!datos.correo.trim()) errores.correo = 'Escribe tu correo';
-    if (datos.contrasena.length < 8) errores.contrasena = 'La contraseña debe tener al menos 8 caracteres';
+    const errorContrasena = revisarContrasena(datos.contrasena);
+    if (errorContrasena) errores.contrasena = errorContrasena;
     if (datos.confirmacion !== datos.contrasena) errores.confirmacion = 'Las contraseñas no coinciden';
     return errores;
 }
@@ -123,4 +125,4 @@ export default function Registro() {
             </section>
         </>
     );
-}
+}
