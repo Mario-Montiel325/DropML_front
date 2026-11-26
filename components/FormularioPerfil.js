@@ -1,14 +1,16 @@
 import { useState } from 'react';
 import CampoFormulario from '@/components/CampoFormulario';
 import { api } from '@/lib/api';
+import { revisarContrasena } from '@/lib/contrasena';
 import estilos from '@/styles/Formulario.module.css';
 
 function validar(datos) {
     const errores = {};
     if (datos.nombre.trim().length < 2) errores.nombre = 'Escribe tu nombre';
     if (!datos.correo.trim()) errores.correo = 'Escribe tu correo';
-    if (datos.contrasena && datos.contrasena.length < 8) {
-        errores.contrasena = 'La contraseña debe tener al menos 8 caracteres';
+    if (datos.contrasena) {
+        const errorContrasena = revisarContrasena(datos.contrasena);
+        if (errorContrasena) errores.contrasena = errorContrasena;
     }
     if (datos.contrasena !== datos.confirmacion) errores.confirmacion = 'Las contraseñas no coinciden';
     return errores;
@@ -110,4 +112,4 @@ export default function FormularioPerfil({ perfil, onGuardado, onCancelar }) {
             </div>
         </form>
     );
-}
+}
